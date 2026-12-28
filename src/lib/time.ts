@@ -88,8 +88,8 @@ export function getFreshnessInfo(
   const verifiedAtISO = verifiedDate.toISOString();
 
   let status: FreshnessStatus = "Fresh";
-  if (hoursAgoVerified > 24) status = "Stale";
-  else if (hoursAgoVerified >= 6) status = "Aging";
+  if (hoursAgoVerified > 72) status = "Stale";
+  else if (hoursAgoVerified >= 24) status = "Aging";
 
   let relativeLabel: string;
   if (hoursAgoVerified < 1) {

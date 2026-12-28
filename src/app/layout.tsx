@@ -1,7 +1,31 @@
 import type { Metadata, Viewport } from "next";
+import {
+  Fira_Code,
+  Google_Sans,
+  Radio_Canada_Big,
+} from "next/font/google";
 import { AppProvider } from "@/components/AppProvider";
 import { AppShell } from "@/components/AppShell";
 import "./globals.css";
+
+const googleSans = Google_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-google-sans",
+  adjustFontFallback: false,
+});
+
+const radioCanadaBig = Radio_Canada_Big({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-radio-canada-big",
+});
+
+const firaCode = Fira_Code({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fira-code",
+});
 
 export const metadata: Metadata = {
   title: "BachatBite — Deal Bandit Takeout Optimizer",
@@ -34,7 +58,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      className={`h-full antialiased ${googleSans.variable} ${radioCanadaBig.variable} ${firaCode.variable}`}
+    >
       <body className="min-h-full bg-[#eef2f0] text-[#242a28]">
         <AppProvider>
           <AppShell>{children}</AppShell>

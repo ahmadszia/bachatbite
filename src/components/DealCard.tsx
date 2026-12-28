@@ -61,7 +61,7 @@ export function DealCard({
 
   return (
     <article
-      className={`overflow-hidden rounded-[20px] bg-white shadow-[var(--bb-shadow-sm)] transition hover:shadow-[var(--bb-shadow-md)] ${
+      className={`overflow-hidden rounded-[16px] bg-white shadow-[var(--bb-shadow-sm)] transition hover:shadow-[var(--bb-shadow-md)] ${
         isBestPick
           ? "border-2 border-[#245746]"
           : "border border-[#cfd9d3]"
@@ -108,7 +108,7 @@ export function DealCard({
               Best Pick
             </span>
           ) : isStale ? (
-            <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#f6ca83] px-2.5 py-0.5 text-[11px] font-bold text-[#422c00]">
+            <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#ba1a1a40] bg-[#ffedea] px-2.5 py-0.5 text-[11px] font-bold text-[#410002]">
               <ClockIcon size={11} />
               Checked {item.verifiedRelativeLabel}
             </span>

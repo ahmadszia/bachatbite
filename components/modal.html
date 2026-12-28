@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BachatBite Modal Components</title>
+  <style>
+    :root {
+      --surface: #ffffff;
+      --canvas: #eef2f0;
+      --outline: #cfd9d3;
+      --charcoal: #242a28;
+      --muted: #57615c;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--canvas);
+      color: var(--charcoal);
+      font-family: Arial, sans-serif;
+    }
+    .modal {
+      max-width: 390px;
+      margin-bottom: 24px;
+      border: 1px solid var(--outline);
+      border-radius: 24px 24px 16px 16px;
+      background: var(--surface);
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(36, 42, 40, 0.12);
+    }
+    .modal-alert {
+      border-color: #ba1a1a40;
+      background: #ffedea;
+    }
+    .modal-drawer {
+      border-radius: 24px 24px 0 0;
+    }
+    .muted {
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- COMPONENT: modal-standard -->
+  <section class="modal modal-standard" role="dialog" aria-modal="true">
+    <h2>Compare deals</h2>
+    <p class="muted">Pin two to four deals to compare them.</p>
+  </section>
+
+  <!-- COMPONENT: modal-alert -->
+  <section class="modal modal-alert" role="alertdialog" aria-modal="true">
+    <h2>Deal changed</h2>
+    <p>Check the latest price before paying.</p>
+  </section>
+
+  <!-- COMPONENT: modal-drawer -->
+  <section class="modal modal-drawer" role="dialog" aria-modal="true">
+    <h2>Filters</h2>
+    <p class="muted">Set budget, distance, and fulfillment.</p>
+  </section>
+</body>
+</html>

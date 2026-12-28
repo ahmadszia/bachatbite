@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BachatBite Chip Components</title>
+  <style>
+    :root {
+      --primary: #245746;
+      --mint: #adebb3;
+      --on-mint: #00210a;
+      --surface-muted: #ecf2ef;
+      --charcoal: #242a28;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #eef2f0;
+      font-family: Arial, sans-serif;
+    }
+    .chip {
+      min-height: 44px;
+      border: 0;
+      border-radius: 9999px;
+      padding: 0 16px;
+      background: var(--surface-muted);
+      color: var(--charcoal);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-action {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .chip-input {
+      border: 1px solid #cfd9d3;
+      background: #ffffff;
+    }
+    .chip-with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--mint);
+      color: var(--on-mint);
+    }
+  </style>
+</head>
+<body>
+  <!-- COMPONENT: chip-action -->
+  <button class="chip chip-action" type="button">Lowest total</button>
+
+  <!-- COMPONENT: chip-input -->
+  <button class="chip chip-input" type="button">Open now</button>
+
+  <!-- COMPONENT: chip-with-icon -->
+  <button class="chip chip-with-icon" type="button">
+    <span aria-hidden="true">✓</span>
+    <span>Eligible</span>
+  </button>
+</body>
+</html>

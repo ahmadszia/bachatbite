@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BachatBite Card Components</title>
+  <style>
+    :root {
+      --surface: #ffffff;
+      --canvas: #eef2f0;
+      --outline: #cfd9d3;
+      --charcoal: #242a28;
+      --muted: #57615c;
+      --primary: #245746;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--canvas);
+      color: var(--charcoal);
+      font-family: Arial, sans-serif;
+    }
+    .card {
+      max-width: 390px;
+      margin-bottom: 16px;
+      border: 1px solid var(--outline);
+      border-radius: 16px;
+      background: var(--surface);
+      padding: 16px;
+    }
+    .card-elevated {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    .card-action {
+      border-inline-start: 4px solid var(--primary);
+    }
+    .card-interactive,
+    .card-interactive-2 {
+      cursor: pointer;
+    }
+    .card-interactive-2 {
+      background: #ecf2ef;
+    }
+    .muted {
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- COMPONENT: card-elevated -->
+  <article class="card card-elevated">
+    <strong>Cheezious family box</strong>
+    <p class="muted">Rs. 1,995 · Pickup</p>
+  </article>
+
+  <!-- COMPONENT: card-action -->
+  <article class="card card-action">
+    <strong>Steal This Deal</strong>
+    <p class="muted">Exact app, items, promo, and card steps.</p>
+  </article>
+
+  <!-- COMPONENT: card-interactive -->
+  <article class="card card-interactive" tabindex="0">
+    <strong>Compare deal</strong>
+    <p class="muted">Tap to open comparison.</p>
+  </article>
+
+  <!-- COMPONENT: card-interactive-2 -->
+  <article class="card card-interactive-2" tabindex="0">
+    <strong>Saved playbook</strong>
+    <p class="muted">Open the saved handoff steps.</p>
+  </article>
+</body>
+</html>

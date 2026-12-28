@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BachatBite Tabs Components</title>
+  <style>
+    :root {
+      --primary: #245746;
+      --mint: #adebb3;
+      --surface: #ffffff;
+      --muted: #57615c;
+      --outline: #cfd9d3;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #eef2f0;
+      font-family: Arial, sans-serif;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 390px;
+      border-top: 1px solid var(--outline);
+      background: var(--surface);
+    }
+    .tab {
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-active {
+      color: var(--primary);
+      background: color-mix(in srgb, var(--mint) 50%, transparent);
+    }
+    .tabs-with-icon .tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- COMPONENT: tabs-horizontal -->
+  <nav class="tabs" aria-label="Primary navigation">
+    <button class="tab tab-active" type="button">Deals</button>
+    <button class="tab" type="button">Cards</button>
+    <button class="tab" type="button">Saved</button>
+  </nav>
+
+  <!-- COMPONENT: tabs-with-icon -->
+  <nav class="tabs tabs-with-icon" aria-label="Primary navigation">
+    <button class="tab tab-active" type="button"><span>◇</span><span>Deals</span></button>
+    <button class="tab" type="button"><span>□</span><span>Cards</span></button>
+    <button class="tab" type="button"><span>✓</span><span>Saved</span></button>
+  </nav>
+</body>
+</html>

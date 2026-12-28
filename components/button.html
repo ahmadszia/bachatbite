@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BachatBite Button Components</title>
+  <style>
+    :root {
+      --primary: #245746;
+      --on-primary: #ffffff;
+      --charcoal: #242a28;
+      --outline: #cfd9d3;
+      --surface-muted: #ecf2ef;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #eef2f0;
+      color: var(--charcoal);
+      font-family: Arial, sans-serif;
+    }
+    .button {
+      min-height: 44px;
+      min-width: 44px;
+      border: 0;
+      border-radius: 9999px;
+      padding: 0 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 100ms ease-out;
+    }
+    .button-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .button-icon {
+      width: 44px;
+      padding: 0;
+      background: var(--surface-muted);
+      color: var(--charcoal);
+    }
+    .button-with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- COMPONENT: button-primary -->
+  <button class="button button-primary" type="button">Save deal</button>
+
+  <!-- COMPONENT: button-icon -->
+  <button class="button button-icon" type="button" aria-label="Close">×</button>
+
+  <!-- COMPONENT: button-with-icon -->
+  <button class="button button-with-icon" type="button">
+    <span aria-hidden="true">→</span>
+    <span>Open playbook</span>
+  </button>
+</body>
+</html>
