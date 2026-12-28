@@ -1,0 +1,250 @@
+<mxfile host="app.diagrams.net" modified="2026-12-28T06:03:32.177Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="postgres-schema" name="PostgreSQL Schema">
+    <mxGraphModel dx="2600" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="BachatBite PostgreSQL Schema" style="text;html=1;fontSize=28;fontStyle=1;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="620" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="PostgreSQL-only design. Versioned immutable snapshots, controlled publication, private ingestion, and least-privilege security." style="text;html=1;fontSize=14;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="1000" height="35" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lane-ref" value="1. REFERENCE DATA" style="swimlane;horizontal=0;startSize=34;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="820" height="1660" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-ingest" value="2. INGESTION AND RAW HISTORY" style="swimlane;horizontal=0;startSize=34;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="880" y="130" width="820" height="1660" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-version" value="3. VERSION, REVIEW, AND PUBLICATION" style="swimlane;horizontal=0;startSize=34;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1720" y="130" width="820" height="1660" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-security" value="4. FEEDBACK, ADMINS, AND SECURITY" style="swimlane;horizontal=0;startSize=34;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="2560" y="130" width="820" height="1660" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cities" value="cities" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" vertex="1" parent="lane-ref">
+          <mxGeometry x="50" y="80" width="340" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="cities-fields" value="PK id UUID&#xa;UK slug TEXT&#xa;name TEXT NOT NULL&#xa;province TEXT NOT NULL&#xa;time_zone TEXT NOT NULL&#xa;is_active BOOLEAN NOT NULL&#xa;created_at TIMESTAMPTZ&#xa;updated_at TIMESTAMPTZ" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="cities">
+          <mxGeometry x="0" y="30" width="340" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="brands" value="brands" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" vertex="1" parent="lane-ref">
+          <mxGeometry x="430" y="80" width="340" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="brands-fields" value="PK id UUID&#xa;UK slug TEXT&#xa;name TEXT NOT NULL&#xa;initials TEXT NOT NULL&#xa;brand_color CHAR(7)&#xa;logo_url TEXT&#xa;is_active BOOLEAN NOT NULL&#xa;created_at TIMESTAMPTZ&#xa;updated_at TIMESTAMPTZ" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="brands">
+          <mxGeometry x="0" y="30" width="340" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="branches" value="branches" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" vertex="1" parent="lane-ref">
+          <mxGeometry x="50" y="450" width="340" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="branches-fields" value="PK id UUID&#xa;FK brand_id UUID → brands.id&#xa;FK city_id UUID → cities.id&#xa;name TEXT NOT NULL&#xa;address TEXT NOT NULL&#xa;latitude NUMERIC(9,6)&#xa;longitude NUMERIC(9,6)&#xa;open_hour_pkt NUMERIC(5,2)&#xa;close_hour_pkt NUMERIC(5,2)&#xa;is_active BOOLEAN NOT NULL&#xa;created_at / updated_at" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="branches">
+          <mxGeometry x="0" y="30" width="340" height="310" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="deals" value="deals" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" vertex="1" parent="lane-ref">
+          <mxGeometry x="430" y="450" width="340" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="deals-fields" value="PK id UUID&#xa;UK stable_key TEXT&#xa;FK branch_id UUID → branches.id&#xa;FK city_id UUID → cities.id&#xa;title TEXT NOT NULL&#xa;description TEXT NOT NULL&#xa;cuisine TEXT NOT NULL&#xa;channel TEXT NOT NULL&#xa;is_active BOOLEAN NOT NULL&#xa;created_at / updated_at" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="deals">
+          <mxGeometry x="0" y="30" width="340" height="310" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="reference-note" value="Stable identity only.&#xa;Changing prices, fees, promos, and rules live in deal_versions." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="lane-ref">
+          <mxGeometry x="120" y="880" width="580" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="source-node" value="External source&#xa;website, API, feed, file" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="lane-ingest">
+          <mxGeometry x="50" y="70" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="worker-node" value="Ingestion worker&#xa;fetch → parse → normalize → validate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="lane-ingest">
+          <mxGeometry x="470" y="70" width="300" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ingestion-sources" value="ingestion_sources" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="lane-ingest">
+          <mxGeometry x="50" y="210" width="340" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="ingestion-sources-fields" value="PK id UUID&#xa;UK slug TEXT&#xa;name TEXT NOT NULL&#xa;source_type TEXT&#xa;source_url TEXT&#xa;parser_version TEXT NOT NULL&#xa;schedule_cron TEXT&#xa;is_active BOOLEAN NOT NULL&#xa;last_success_at TIMESTAMPTZ&#xa;last_failure_at TIMESTAMPTZ" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="ingestion-sources">
+          <mxGeometry x="0" y="30" width="340" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ingestion-runs" value="ingestion_runs" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="lane-ingest">
+          <mxGeometry x="430" y="210" width="340" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="ingestion-runs-fields" value="PK id UUID&#xa;FK source_id UUID → ingestion_sources.id&#xa;status ingestion_run_status&#xa;started_at TIMESTAMPTZ&#xa;completed_at TIMESTAMPTZ&#xa;fetched_count INTEGER&#xa;parsed_count INTEGER&#xa;rejected_count INTEGER&#xa;error_message TEXT&#xa;worker_version TEXT" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="ingestion-runs">
+          <mxGeometry x="0" y="30" width="340" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="raw-snapshots" value="raw_snapshots" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="lane-ingest">
+          <mxGeometry x="50" y="590" width="340" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="raw-snapshots-fields" value="PK id UUID&#xa;FK ingestion_run_id UUID&#xa;FK source_id UUID&#xa;source_url TEXT&#xa;http_status INTEGER&#xa;content_type TEXT&#xa;byte_size BIGINT&#xa;sha256 CHAR(64)&#xa;object_key TEXT UNIQUE&#xa;fetched_at TIMESTAMPTZ&#xa;parser_version TEXT" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="raw-snapshots">
+          <mxGeometry x="0" y="30" width="340" height="310" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="raw-storage" value="PRIVATE OBJECT STORAGE&#xa;Original HTML / JSON / file&#xa;TLS, encryption, lifecycle, no public access" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" vertex="1" parent="lane-ingest">
+          <mxGeometry x="430" y="590" width="340" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ingest-note" value="The worker writes source history.&#xa;The public API never reads raw_snapshots." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" vertex="1" parent="lane-ingest">
+          <mxGeometry x="120" y="1040" width="580" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="deal-versions" value="deal_versions" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" vertex="1" parent="lane-version">
+          <mxGeometry x="50" y="80" width="340" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="deal-versions-fields" value="PK id UUID&#xa;FK deal_id UUID → deals.id&#xa;version_number INTEGER&#xa;normalized_snapshot JSONB NOT NULL&#xa;snapshot_sha256 CHAR(64)&#xa;FK source_id UUID&#xa;FK raw_snapshot_id UUID NULL&#xa;verified_at TIMESTAMPTZ&#xa;created_at TIMESTAMPTZ&#xa;created_by TEXT&#xa;UNIQUE (deal_id, version_number)&#xa;UPDATE / DELETE trigger: blocked" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="deal-versions">
+          <mxGeometry x="0" y="30" width="340" height="330" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="validation-results" value="validation_results" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" vertex="1" parent="lane-version">
+          <mxGeometry x="430" y="80" width="340" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="validation-results-fields" value="PK id UUID&#xa;FK deal_version_id UUID&#xa;rule_code TEXT NOT NULL&#xa;outcome validation_outcome&#xa;message TEXT&#xa;checked_at TIMESTAMPTZ&#xa;&#xa;outcome: passed | warning | failed" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="validation-results">
+          <mxGeometry x="0" y="30" width="340" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="review-decisions" value="review_decisions" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" vertex="1" parent="lane-version">
+          <mxGeometry x="50" y="520" width="340" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="review-decisions-fields" value="PK id UUID&#xa;FK deal_version_id UUID&#xa;reviewer_subject TEXT&#xa;decision review_decision&#xa;reason TEXT&#xa;reviewed_at TIMESTAMPTZ&#xa;&#xa;decision: approved | edited | rejected" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="review-decisions">
+          <mxGeometry x="0" y="30" width="340" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="deal-publications" value="deal_publications" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" vertex="1" parent="lane-version">
+          <mxGeometry x="430" y="520" width="340" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="deal-publications-fields" value="PK id UUID&#xa;FK deal_id UUID&#xa;FK deal_version_id UUID&#xa;published_by_subject TEXT&#xa;published_at TIMESTAMPTZ&#xa;superseded_at TIMESTAMPTZ NULL&#xa;superseded_reason TEXT NULL&#xa;&#xa;Partial UNIQUE: one current row&#xa;per deal where superseded_at IS NULL" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="deal-publications">
+          <mxGeometry x="0" y="30" width="340" height="310" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="public-view" value="public_published_deals VIEW" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="lane-version">
+          <mxGeometry x="50" y="970" width="720" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="public-view-fields" value="SELECT only public fields from:&#xa;&#xa;deals.id, deals.stable_key, deals.city_id, deals.title, deals.description,&#xa;deals.cuisine, deals.channel, deal_versions.id, normalized_snapshot,&#xa;deal_versions.verified_at, deal_publications.published_at&#xa;&#xa;WHERE publication.superseded_at IS NULL AND deal.is_active = TRUE" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="public-view">
+          <mxGeometry x="0" y="30" width="720" height="240" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="publish-function" value="publish_deal_version(...)&#xa;SECURITY DEFINER&#xa;fixed search_path&#xa;check role + validation + approval&#xa;supersede + insert + audit in one transaction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" vertex="1" parent="lane-version">
+          <mxGeometry x="120" y="1330" width="580" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mismatch-reports" value="mismatch_reports" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" vertex="1" parent="lane-security">
+          <mxGeometry x="50" y="80" width="340" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="mismatch-reports-fields" value="PK id UUID&#xa;UK client_report_id UUID&#xa;FK deal_id UUID&#xa;FK deal_version_id UUID NULL&#xa;reason mismatch_reason&#xa;note TEXT NULL&#xa;report_hash CHAR(64)&#xa;review_status mismatch_review_status&#xa;reported_at TIMESTAMPTZ&#xa;resolved_at / resolved_by_subject&#xa;PUBLIC API uses restricted function" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="mismatch-reports">
+          <mxGeometry x="0" y="30" width="340" height="330" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="admin-accounts" value="admin_accounts" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" vertex="1" parent="lane-security">
+          <mxGeometry x="430" y="80" width="340" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="admin-accounts-fields" value="PK id UUID&#xa;UK oidc_subject TEXT&#xa;email CITEXT NOT NULL&#xa;display_name TEXT NOT NULL&#xa;is_active BOOLEAN NOT NULL&#xa;created_at TIMESTAMPTZ&#xa;updated_at TIMESTAMPTZ" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="admin-accounts">
+          <mxGeometry x="0" y="30" width="340" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="admin-role" value="admin_role_assignments" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" vertex="1" parent="lane-security">
+          <mxGeometry x="50" y="520" width="340" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="admin-role-fields" value="FK admin_account_id UUID&#xa;role admin_role&#xa;assigned_by_subject TEXT&#xa;assigned_at TIMESTAMPTZ&#xa;&#xa;PRIMARY KEY (admin_account_id, role)&#xa;&#xa;roles: operator | reviewer | admin" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="admin-role">
+          <mxGeometry x="0" y="30" width="340" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="audit-log" value="audit_log" style="swimlane;html=1;startSize=30;rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" vertex="1" parent="lane-security">
+          <mxGeometry x="430" y="520" width="340" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="audit-log-fields" value="PK id UUID&#xa;actor_subject TEXT NOT NULL&#xa;action TEXT NOT NULL&#xa;target_type TEXT NOT NULL&#xa;target_id UUID NULL&#xa;before_json JSONB NULL&#xa;after_json JSONB NULL&#xa;occurred_at TIMESTAMPTZ&#xa;request_id UUID NOT NULL&#xa;&#xa;Append-only trigger blocks UPDATE / DELETE" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=12;spacingTop=10;fontSize=12;" vertex="1" parent="audit-log">
+          <mxGeometry x="0" y="30" width="340" height="310" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="roles-note" value="PostgreSQL roles&#xa;bachatbite_api → public view + report function&#xa;bachatbite_worker → ingestion inserts, no publish&#xa;bachatbite_reviewer → publish / rollback function&#xa;bachatbite_migration → schema only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontStyle=1;fontSize=12;" vertex="1" parent="lane-security">
+          <mxGeometry x="120" y="980" width="580" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="api-node" value="PUBLIC API&#xa;GET deals / cities / health&#xa;POST mismatch report" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="lane-security">
+          <mxGeometry x="120" y="1240" width="580" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="frontend-node" value="Frontend&#xa;local cards + pricing + ranking&#xa;published snapshots only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="lane-security">
+          <mxGeometry x="120" y="1450" width="580" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-source-worker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="source-node" target="worker-node">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-worker-source" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="worker-node" target="ingestion-sources">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-source-run" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="ingestion-sources" target="ingestion-runs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-run-raw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="ingestion-runs" target="raw-snapshots">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-raw-storage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="raw-snapshots" target="raw-storage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-raw-version" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="raw-snapshots" target="deal-versions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-deal-version" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="deals" target="deal-versions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-version-validation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="deal-versions" target="validation-results">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-validation-review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="validation-results" target="review-decisions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-version-review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="deal-versions" target="review-decisions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-review-publish" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="review-decisions" target="publish-function">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-publish-publication" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="publish-function" target="deal-publications">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-publication-view" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="deal-publications" target="public-view">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-view-api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="public-view" target="api-node">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-api-front" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="api-node" target="frontend-node">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-front-report" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="frontend-node" target="mismatch-reports">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-report-review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="mismatch-reports" target="review-decisions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-admin-role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="admin-accounts" target="admin-role">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-role-publish" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="admin-role" target="publish-function">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-publish-audit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="publish-function" target="audit-log">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-cities-branches" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="cities" target="branches">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-brands-branches" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="brands" target="branches">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-branches-deals" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="branches" target="deals">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-cities-deals" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="cities" target="deals">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
